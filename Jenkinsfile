@@ -7,7 +7,7 @@ pipeline {
     }
 
     environment {
-        MAVEN_OPTS = '-Xmx256m'
+        MAVEN_OPTS = '-Xms64m -Xmx128m -XX:+UseSerialGC'
         NEXUS_URL = 'http://nexus:8081/repository/springboot-artifacts'
     }
 
@@ -22,7 +22,7 @@ pipeline {
         stage('Build JAR') {
             steps {
                 sh 'chmod +x mvnw'
-                sh './mvnw clean package -DskipTests'
+                sh './mvnw -B -ntp clean package -DskipTests'
                 sh 'ls -lh target/*.jar'
             }
         }
